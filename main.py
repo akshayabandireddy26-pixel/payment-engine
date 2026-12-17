@@ -41,6 +41,7 @@ class Transaction(Base):
     sender_id = Column(Integer, nullable=False)
     receiver_id = Column(Integer, nullable=False)
     amount = Column(Float, nullable=False)
+    status = Column(String, nullable=False, default="SUCCESS")
     timestamp = Column(DateTime, default=datetime.utcnow)
 
 
@@ -165,7 +166,8 @@ def transfer_funds(payload: TransferRequest, db: Session = Depends(get_db)):
             record = Transaction(
                 sender_id=payload.sender_id,
                 receiver_id=payload.receiver_id,
-                amount=payload.amount
+                amount=payload.amount,
+                status="SUCCESS"
             )
             db.add(record)
 
